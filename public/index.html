@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AnimalWiki | Explore the Animal Kingdom</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="paw">✦</span> AnimalWiki</a>
+    <div class="account"><span id="welcome"></span><button id="logout" class="quiet hidden">Log out</button></div>
+  </header>
+
+  <main class="container">
+    <section id="authPanel" class="auth-card">
+      <div class="eyebrow">THE ANIMAL KINGDOM, IN ONE PLACE</div>
+      <h1>Discover the wild.</h1>
+      <p class="muted">Sign in to explore animal profiles and build your own encyclopedia.</p>
+      <div class="tabs">
+        <button id="loginTab" class="tab active">Log in</button>
+        <button id="registerTab" class="tab">Create account</button>
+      </div>
+      <form id="authForm">
+        <label for="username">Username</label>
+        <input id="username" minlength="3" required placeholder="Your username">
+        <label for="password">Password</label>
+        <input id="password" type="password" minlength="6" required placeholder="At least 6 characters">
+        <button id="authSubmit" class="primary full">Log in</button>
+      </form>
+      <p id="authMessage" class="message" role="status"></p>
+    </section>
+
+    <section id="mainPanel" class="hidden">
+      <section class="hero">
+        <div>
+          <div class="eyebrow">EXPLORE • LEARN • DISCOVER</div>
+          <h1>Meet your next <span>favorite animal.</span></h1>
+          <p>Browse the encyclopedia or add an animal profile to your collection.</p>
+        </div>
+        <div class="hero-art" aria-hidden="true">🦊</div>
+      </section>
+
+      <section class="search-panel">
+        <div>
+          <div class="eyebrow">WIKIPEDIA LOOKUP</div>
+          <h2>Discover an animal</h2>
+          <p class="muted">Search Wikipedia for an animal summary and image.</p>
+        </div>
+        <form id="searchForm" class="search-form">
+          <input id="searchInput" placeholder="Try elephant, red panda, wolf..." required>
+          <button class="primary">Search</button>
+        </form>
+        <div id="lookupResult" class="lookup-result"></div>
+      </section>
+
+      <section class="section-title">
+        <div><div class="eyebrow">YOUR COLLECTION</div><h2>Animal encyclopedia</h2></div>
+        <span id="animalCount" class="count">0 animals</span>
+      </section>
+
+      <div class="main-grid">
+        <section id="animalList" class="animal-grid"><p class="muted">Loading animals...</p></section>
+        <aside class="form-card">
+          <div class="eyebrow">CONTRIBUTE</div>
+          <h2 id="formTitle">Add an animal</h2>
+          <p class="muted">Create your own encyclopedia entry.</p>
+          <form id="animalForm">
+            <input id="editId" type="hidden">
+            <label for="animalName">Animal name</label>
+            <input id="animalName" required placeholder="e.g. Red Panda">
+            <label for="species">Species</label>
+            <input id="species" required placeholder="e.g. Ailurus fulgens">
+            <label for="habitat">Habitat</label>
+            <input id="habitat" required placeholder="e.g. Mountain forests">
+            <label for="diet">Diet</label>
+            <input id="diet" required placeholder="e.g. Omnivore">
+            <label for="description">Description</label>
+            <textarea id="description" rows="4" required placeholder="Write a short description..."></textarea>
+            <button id="saveButton" class="primary full">Add to encyclopedia</button>
+            <button id="cancelEdit" type="button" class="quiet full hidden">Cancel edit</button>
+          </form>
+          <p id="formMessage" class="message" role="status"></p>
+        </aside>
+      </div>
+    </section>
+  </main>
+  <footer>AnimalWiki <span>•</span> A little more curious about the natural world</footer>
+  <script src="app.js"></script>
+</body>
+</html>
