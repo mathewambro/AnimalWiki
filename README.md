@@ -2,6 +2,12 @@
 
 AnimalWiki is a simple full-stack animal encyclopedia. Users can create an account, add and manage animal profiles, and look up extra information from Wikipedia.
 
+## Live Application
+
+**Deployed Website:** https://animalwiki.onrender.com/
+
+**GitHub Repository:** https://github.com/mathewambro/AnimalWiki
+
 ## Technologies
 - Frontend: HTML, CSS, vanilla JavaScript
 - Backend: Node.js and Express
@@ -17,7 +23,7 @@ AnimalWiki is a simple full-stack animal encyclopedia. Users can create an accou
 - Wikipedia lookup for animal descriptions and thumbnails
 - Responsive layout
 
-## Local setup
+## Local Setup
 1. Install Node.js 18 or newer.
 2. Create a PostgreSQL database (a hosted Neon database works too).
 3. Install packages with `npm install`.
@@ -29,10 +35,10 @@ AnimalWiki is a simple full-stack animal encyclopedia. Users can create an accou
 
 The server creates the `users` and `animals` tables automatically.
 
-## API routes
+## API Routes
 
 | Method | Route | Purpose |
-|---|---|---|
+
 | POST | `/api/auth/register` | Create an account |
 | POST | `/api/auth/login` | Log in |
 | GET | `/api/auth/me` | Check current user |
@@ -56,11 +62,19 @@ All animal routes and the Wikipedia lookup require a logged-in user.
    - `NODE_ENV`: `production`
 6. Deploy and test the public URL.
 
-Never commit `.env` or share database credentials.
 
 ## Reflection
+
+### Design Choices
 I chose HTML, CSS, and vanilla JavaScript because they let me create a responsive frontend without adding a complicated framework. I used Node.js and Express to create the backend routes and handle requests. PostgreSQL stores user accounts and animal profiles so the information remains available after the application is closed.
 
-The database has two related tables: users and animals. Each animal entry is connected to the user who created it. I used GET, POST, PUT, and DELETE routes to read, create, update, and remove animal entries. I also integrated the Wikimedia REST API so users can look up additional animal information instead of relying only on entries stored in the database.
+The database has two related tables: users and animals. Each animal entry is connected to the user who created it.
 
-One challenge was connecting the frontend, backend, and database while protecting user-specific information. I used token-based authentication, password hashing, parameterized SQL queries, and error handling to address these concerns. This project helped me understand how the parts of a full-stack application communicate. With more time, I would add categories, animal images for saved entries, favorites, and more detailed species information.
+### Challenges
+One challenge was connecting the frontend, backend, and database while protecting user-specific information. I used token-based authentication, password hashing, parameterized SQL queries, and error handling to address these concerns.
+
+### Learning Outcomes
+This project helped me understand how the parts of a full-stack application communicate. I learned more about creating API routes, working with PostgreSQL, implementing authentication, and deploying an application so it can be accessed online.
+
+### Future Work
+With more time, I would add categories, animal images for saved entries, favorites, and more detailed species information.
